@@ -86,7 +86,7 @@ void create_graph(Mat_Grph *G)
 void dfs(Mat_Grph G, int i)
 {
     visited[i] = 1;
-    printf("%c\n", G.vertex[i]);
+    printf("%c ", G.vertex[i]);
 
     for (int j = 0; j < G.vertex_num; j++)
     {
@@ -99,6 +99,7 @@ void dfs(Mat_Grph G, int i)
 
 int main()
 {
+    SetConsoleOutputCP(CP_UTF8);
     Mat_Grph G;
     create_graph(&G);
 
@@ -106,7 +107,6 @@ int main()
     {
         visited[i] = 0;
     }
-
     dfs(G, 0);
 
     system("pause");
