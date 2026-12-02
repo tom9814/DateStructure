@@ -6,48 +6,48 @@ typedef int EdgeType;
 
 #define MAXSIZE 100
 
-//邻接矩阵结构体
+// 邻接矩阵结构体
 typedef struct
 {
     vertextType vertex[MAXSIZE];
     EdgeType arc[MAXSIZE][MAXSIZE];
     int vartex_num;
     int edge_num;
-}Mat_Graph;
+} Mat_Graph;
 
-//邻接表中的关联点结构体
+// 邻接表中的关联点结构体
 typedef struct EdgeNode
 {
     int edge_vex;
     struct EdgeNode *next;
-}EdgeNode;
+} EdgeNode;
 
-//邻接表中的顶点结构体
+// 邻接表中的顶点结构体
 typedef struct VertextNode
 {
     int in;
     vertextType data;
-    EdgeNode *head; 
-}VertextNode;
+    EdgeNode *head;
+} VertextNode;
 
-//给VertextNode的数组起了一个别名
+// 给VertextNode的数组起了一个别名
 typedef VertextNode Adj_List[MAXSIZE];
 
-//邻接表中的顶点数组结构体
+// 邻接表中的顶点数组结构体
 typedef struct
 {
     Adj_List adj_list;
     int vertex_num;
     int edge_num;
-}Adj_Graph;
+} Adj_Graph;
 
-typedef Adj_Graph* Adj_List_Graph;
+typedef Adj_Graph *Adj_List_Graph;
 
-//栈的简单定义
+// 栈的简单定义
 int top = -1;
 int stack[MAXSIZE];
 
-//进栈
+// 进栈
 void push(int e)
 {
     if (top > MAXSIZE)
@@ -60,7 +60,7 @@ void push(int e)
     stack[top] = e;
 }
 
-//出栈
+// 出栈
 int pop()
 {
     if (top == -1)
@@ -74,7 +74,7 @@ int pop()
     return elem;
 }
 
-//栈是否为空
+// 栈是否为空
 int isempty()
 {
     if (top == -1)
@@ -87,7 +87,7 @@ int isempty()
     }
 }
 
-//创建邻接矩阵
+// 创建邻接矩阵
 void create_graph(Mat_Graph *G)
 {
     G->vartex_num = 14;
@@ -128,12 +128,12 @@ void create_graph(Mat_Graph *G)
     G->arc[12][9] = 1;
 }
 
-//将邻接矩阵转换成邻接表
+// 将邻接矩阵转换成邻接表
 void create_adj_graph(Mat_Graph G, Adj_List_Graph *ALG)
 {
     EdgeNode *e;
 
-    //邻接表的初始化
+    // 邻接表的初始化
     *ALG = (Adj_List_Graph)malloc(sizeof(Adj_Graph));
     (*ALG)->vertex_num = G.vartex_num;
     (*ALG)->edge_num = G.edge_num;
@@ -145,15 +145,15 @@ void create_adj_graph(Mat_Graph G, Adj_List_Graph *ALG)
         (*ALG)->adj_list[i].head = NULL;
     }
 
-    //邻接表创建链表的过程
+    // 邻接表创建链表的过程
     for (int i = 0; i < G.vartex_num; i++)
     {
         for (int j = 0; j < G.vartex_num; j++)
         {
             if (G.arc[i][j] == 1)
             {
-                //链表头插法
-                e = (EdgeNode*)malloc(sizeof(EdgeNode));
+                // 链表头插法
+                e = (EdgeNode *)malloc(sizeof(EdgeNode));
                 e->edge_vex = j;
                 e->next = (*ALG)->adj_list[i].head;
                 (*ALG)->adj_list[i].head = e;
@@ -163,14 +163,14 @@ void create_adj_graph(Mat_Graph G, Adj_List_Graph *ALG)
     }
 }
 
-//拓扑排序
+// 拓扑排序
 void Topological_Sort(Adj_List_Graph ALG)
 {
-    //存储出栈顶点的下一个与其有关系的节点
+    // 存储出栈顶点的下一个与其有关系的节点
     EdgeNode *e;
-    //存储出栈的顶点下标
+    // 存储出栈的顶点下标
     int curr;
-    //存储与出栈顶点有关联的顶点的下标
+    // 存储与出栈顶点有关联的顶点的下标
     int k;
 
     for (int i = 0; i < ALG->vertex_num; i++)
@@ -186,8 +186,8 @@ void Topological_Sort(Adj_List_Graph ALG)
         curr = pop();
         printf("V%d ->", ALG->adj_list[curr].data);
         e = ALG->adj_list[curr].head;
-        
-        //处理出栈节点的链表后面的节点
+
+        // 处理出栈节点的链表后面的节点
         while (e != NULL)
         {
             k = e->edge_vex;
@@ -206,9 +206,9 @@ int main()
     Mat_Graph G;
     Adj_List_Graph ALG;
     create_graph(&G);
-    create_adj_graph(G,&ALG);
+    create_adj_graph(G, &ALG);
     Topological_Sort(ALG);
-    
+
     system("pause");
     return 0;
 }
